@@ -1,3 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Artificial Intelligence in Mathematical Research and Education (AIMRE): research, teaching, challenges, and opportunities.">
+
+<title>AIMRE | AI in Mathematical Research and Education</title>
+
+<style>
+:root{
+  --rutgers:#CC0033;
+  --rutgers-dark:#A00029;
+
+  --usask:#006938;
+  --usask-light:#2D7B4F;
+
+  --dark:#072B2A;
+  --dark-2:#0A3432;
+
+  --cream:#F8F8F8;
+  --white:#FFFFFF;
+
+  --ink:#1F2933;
+  --muted:#5F6B67;
+  --line:#DCE4DD;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.7;
+}
+
+a{
+  color:var(--usask);
+}
+
+.wrap{
+  width:min(1100px,calc(100% - 40px));
+  margin:auto;
+}
+
+/* =======================
+   Navigation
+======================= */
+
+header{
+  background:rgba(7,43,42,.96);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.nav{
+  min-height:78px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.brand{
+  font-size:1.15rem;
+  font-weight:800;
+  letter-spacing:.02em;
+}
+
+.nav nav{
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+.nav a{
+  color:#E6EEE9;
+  text-decoration:none;
+  font-size:.95rem;
+  transition:.2s;
+}
+
+.nav a:hover{
+  color:var(--rutgers);
+}
+
+/* =======================
+   Hero
+======================= */
+
+.hero{
+  background:
+    linear-gradient(
+      135deg,
+      var(--dark) 0%,
+      var(--dark-2) 100%
+    );
+  color:white;
+  padding:90px 0 100px;
+}
+
+.hero-accent{
+  width:90px;
+  height:4px;
+  background:var(--rutgers);
+  margin-bottom:28px;
+  border-radius:10px;
+}
+
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  font-weight:700;
+  font-size:.8rem;
+  color:#ABDAC0;
+}
+
+h1{
+  margin:12px 0 24px;
+  font-size:clamp(2.5rem,6vw,4.8rem);
+  line-height:1.08;
+  letter-spacing:-.04em;
+}
+
+.hero p{
+  max-width:800px;
+  font-size:1.2rem;
+  color:#E3EEE9;
+}
+
+.hero-tags{
+  margin-top:18px;
+}
+
+.pill{
+  display:inline-block;
+  margin:8px 8px 0 0;
+  padding:8px 15px;
+  border-radius:999px;
+  background:rgba(0,105,56,.2);
+  color:#B2E2C4;
+  font-size:.85rem;
+}
+
+.button{
+  display:inline-block;
+  margin-top:30px;
+  padding:16px 28px;
+  background:var(--usask-light);
+  color:white;
+  text-decoration:none;
+  border-radius:14px;
+  font-weight:700;
+  transition:.25s;
+}
+
+.button:hover{
+  background:var(--usask);
+}
+
+/* =======================
+   Sections
+======================= */
+
+.section{
+  padding:75px 0;
+  border-bottom:1px solid var(--line);
+}
+
+h2{
+  margin:0 0 20px;
+  color:var(--usask);
+  font-size:2rem;
+  letter-spacing:-.03em;
+}
+
+.intro{
+  max-width:850px;
+  font-size:1.05rem;
+}
+
+/* =======================
+   Topic Cards
+======================= */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.card{
+  border-radius:16px;
+  padding:28px;
+}
+
+.card:nth-child(1){
+  background:#EEF4F1;
+}
+
+.card:nth-child(2){
+  background:#F7F1DD;
+}
+
+.card:nth-child(3){
+  background:#F7ECEF;
+}
+
+.tag{
+  font-size:.78rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.cards .card:nth-child(1) .tag{
+  color:var(--usask);
+}
+
+.cards .card:nth-child(2) .tag{
+  color:#92711B;
+}
+
+.cards .card:nth-child(3) .tag{
+  color:var(--rutgers);
+}
+
+.card h3{
+  margin:8px 0 12px;
+}
+
+/* =======================
+   Talks
+======================= */
+
+.talk{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:28px;
+  margin-bottom:18px;
+  box-shadow:0 4px 12px rgba(0,0,0,.04);
+}
+
+.talk h3{
+  margin:8px 0;
+}
+
+.meta{
+  color:var(--muted);
+}
+
+.small{
+  color:var(--muted);
+  font-size:.92rem;
+}
+
+.empty{
+  padding:28px;
+  border-radius:16px;
+  border:2px dashed #B6C7BE;
+  background:white;
+  color:var(--muted);
+}
+
+/* =======================
+   Organizers
+======================= */
+
+.organizer{
+  background:white;
+  padding:18px 22px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  margin-bottom:16px;
+}
+
+.organizer strong{
+  font-size:1.05rem;
+}
+
+.organizer a{
+  text-decoration:none;
+}
+
+/* =======================
+   Footer
+======================= */
+
+footer{
+  background:var(--dark);
+  color:#D9E6E0;
+  padding:40px 0;
+}
+
+footer p{
+  margin:0;
+}
+
+/* =======================
+   Accessibility
+======================= */
+
+a:focus-visible{
+  outline:3px solid #F4CA64;
+  outline-offset:3px;
+}
+
+/* =======================
+   Mobile
+======================= */
+
+@media (max-width:700px){
+
+  .nav{
+    flex-direction:column;
+    align-items:flex-start;
+    padding:16px 0;
+  }
+
+  h1{
+    font-size:2.6rem;
+  }
+
+  h2{
+    font-size:1.7rem;
+  }
+
+  .section{
+    padding:55px 0;
+  }
+
+  .hero{
+    padding:70px 0;
+  }
+
+  .button{
+    width:100%;
+    text-align:center;
+  }
+}
+</style>
+
+<script>
+const url = new URL(window.location.href);
+url.searchParams.delete("utm_source");
+window.history.replaceState({}, "", url);
+</script>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      AIMRE · Mathematics & AI
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#upcoming">Upcoming</a>
+      <a href="#themes">Themes</a>
+      <a href="#archive">Archive</a>
+      <a href="#contact">Organizers</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+
+    <div class="hero-accent"></div>
+
+    <div class="eyebrow">
+      Rutgers × University of Saskatchewan
+    </div>
+
+    <h1>
+      AI in Mathematical Research and Education
+    </h1>
+
+    <p>
+      Exploring new ideas, practical applications, and open questions
+      at the intersection of artificial intelligence, mathematical
+      research, and mathematical education.
+    </p>
+
+    <div class="hero-tags">
+      <span class="pill">Launching Winter 2027</span>
+      <span class="pill">Online Seminar Series</span>
+      <span class="pill">Open to Researchers, Educators & Students</span>
+    </div>
+
+    <a class="button" href="#upcoming">
+      Explore Upcoming Seminars →
+    </a>
+
+  </div>
+</section>
+
+<main>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <h2>About the Seminar Series</h2>
+
+    <p class="intro">
+      The AI in Mathematical Research and Education (AIMRE) Seminar
+      Series brings together mathematicians, researchers, educators,
+      and students to explore the rapidly evolving connections between
+      mathematics and artificial intelligence. The series highlights
+      emerging research directions, practical classroom applications,
+      and thoughtful discussion on opportunities, limitations, and
+      challenges surrounding AI in the mathematical sciences.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="upcoming">
+  <div class="wrap">
+    <h2>Upcoming Seminars</h2>
+
+    <div id="talks"></div>
+
+    <p class="small">
+      Seminar dates, times, and registration details will be announced
+      as speakers are confirmed.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="themes">
+  <div class="wrap">
+
+    <h2>Topics We Explore</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="tag">Research</div>
+        <h3>AI in Mathematics</h3>
+        <p>
+          Mathematical discovery, symbolic reasoning,
+          proof assistants, computational mathematics,
+          and AI-supported research workflows.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag">Teaching</div>
+        <h3>AI in the Classroom</h3>
+        <p>
+          Student learning, assessment, curriculum design,
+          academic integrity, and practical experiences
+          using AI in mathematics education.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="tag">Discussion</div>
+        <h3>Challenges & Opportunities</h3>
+        <p>
+          Reliability, ethics, transparency,
+          limitations, and future directions
+          for AI in the mathematical sciences.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="archive">
+  <div class="wrap">
+
+    <h2>Past Seminars</h2>
+
+    <div id="past-talks" class="empty">
+      The archive will appear here after the first seminar.
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+
+    <h2>Organizers</h2>
+
+    <div class="organizer">
+      <strong>
+        <a href="https://abidali-site.pages.dev" target="_blank">
+          Abid Ali
+        </a>
+      </strong><br>
+      University of Saskatchewan
+    </div>
+
+    <div class="organizer">
+      <strong>
+        <a href="https://lisacarbonemath.org" target="_blank">
+          Lisa Carbone
+        </a>
+      </strong><br>
+      Rutgers University
+    </div>
+
+    <div class="organizer">
+      <strong>
+        <a href="https://researchers.usask.ca/steven-rayan/index.php" target="_blank">
+          Steven Rayan
+        </a>
+      </strong><br>
+      University of Saskatchewan
+    </div>
+
+  </div>
+</section>
+
+</main>
+
 <footer>
   <div class="wrap">
     <p>
