@@ -6,6 +6,29 @@
   <meta name="description" content="AI in Mathematical Research and Education (AIMRE) — a seminar series exploring the connections between mathematics and artificial intelligence.">
   <title>AI in Mathematical Research and Education | AIMRE</title>
  <link rel="icon" type="image/png" href="favicon.png">
+  /* Scrollable seminar lists */
+.talk-list {
+    max-height: 560px;
+    overflow-y: auto;
+    padding: 5px 16px 5px 3px;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+}
+
+/* Green scrollbar */
+.talk-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.talk-list::-webkit-scrollbar-thumb {
+    background: #164b3c;
+    border-radius: 10px;
+}
+
+.talk-list::-webkit-scrollbar-track {
+    background: #e8eee9;
+    border-radius: 10px;
+}
   <style>
     :root {
       --rutgers-scarlet: #CC0033;
